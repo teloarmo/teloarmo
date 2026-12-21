@@ -194,6 +194,66 @@
     }
   }
 
+  /* Carrusel deslizable en celular: las tarjetas van lado a lado y se asoma la siguiente,
+     para que la página no sea un scroll eterno. En tablet y computador se usa la grilla normal
+     (el contenedor lleva md:grid). Los puntos los agrega el script de index.astro. */
+  @media (max-width: 767px) {
+    .carrusel {
+      display: flex;
+      gap: 0.875rem;
+      margin-inline: -1.25rem;
+      padding: 0.25rem 1.25rem 1.5rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 1.25rem;
+      scrollbar-width: none;
+    }
+    .carrusel::-webkit-scrollbar {
+      display: none;
+    }
+    .carrusel > * {
+      flex: 0 0 min(86%, 24rem);
+      scroll-snap-align: center;
+    }
+    /* Dentro del carrusel no se espera a "revelar": se ve al deslizar. */
+    .js .carrusel > .revelar {
+      opacity: 1;
+      transform: none;
+    }
+    .puntos {
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: -0.5rem;
+    }
+    .puntos button {
+      width: 1.75rem;
+      height: 1.75rem;
+      display: grid;
+      place-items: center;
+    }
+    .puntos button::before {
+      content: "";
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 999px;
+      background: var(--color-linea);
+      transition:
+        width 0.25s,
+        background-color 0.25s;
+    }
+    .puntos button[aria-current="true"]::before {
+      width: 1.25rem;
+      background: var(--color-azul);
+    }
+  }
+  @media (min-width: 768px) {
+    .puntos {
+      display: none;
+    }
+  }
+
   /* Etiqueta de precio con muesca, como las de almacén. */
   .etiqueta {
     position: relative;

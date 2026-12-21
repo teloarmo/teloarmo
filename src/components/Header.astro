@@ -19,8 +19,10 @@ const links = [
 ---
 
 <header class="cabecera sticky top-0 z-50">
-  <div class="wrap flex items-center justify-between gap-4 py-3.5">
-    <a href={ruta('/')} aria-label={`${site.nombre}, ir al inicio`} class="rounded-md"><Logo /></a>
+  <!-- @container: si no cabe el logo + "Hablemos" (pantalla muy angosta o letra grande del
+       teléfono), el botón queda solo con el ícono; el texto sigue para lectores de pantalla. -->
+  <div class="wrap @container flex items-center justify-between gap-4 py-3.5">
+    <a href={ruta('/')} aria-label={`${site.nombre}, ir al inicio`} class="shrink-0 rounded-md"><Logo /></a>
     <nav aria-label="Principal" class="hidden lg:block">
       <ul class="flex gap-1 text-base">
         {
@@ -34,9 +36,9 @@ const links = [
         }
       </ul>
     </nav>
-    <a class="btn btn-azul btn-sm" href={waLink(site.whatsapp, site.mensajes.general)}>
+    <a class="btn btn-azul btn-sm shrink-0" href={waLink(site.whatsapp, site.mensajes.general)}>
       <Icono nombre="chat" class="size-5" />
-      <span>Hablemos</span>
+      <span class="@max-[19.5rem]:sr-only">Hablemos</span>
     </a>
   </div>
 </header>
