@@ -165,12 +165,12 @@ const datos = {
                 <Foto foto={p.foto} proporcion={3 / 4} sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" anchos={[300, 500, 800]} class="transition duration-700 hover:scale-105" />
                 {p.nuevo && <span class="absolute top-3 left-3 bg-[var(--r-fondo)] px-2 py-1 text-[0.65rem] tracking-[0.16em] uppercase">Nuevo</span>}
               </div>
-              <div class="mt-4 flex items-start justify-between gap-3">
-                <div>
+              <div class="mt-4 flex flex-wrap items-start justify-between gap-x-3">
+                <div class="min-w-0">
                   <h3 class="font-medium leading-snug">{p.nombre}</h3>
                   <p class="text-sm text-[var(--r-tenue)]">{p.color}</p>
                 </div>
-                <p class="font-medium whitespace-nowrap">{precio(p.precio)}</p>
+                <p class="shrink-0 font-medium whitespace-nowrap">{precio(p.precio)}</p>
               </div>
               <fieldset class="tallas mt-3">
                 <legend class="sr-only">Talla de {p.nombre}</legend>

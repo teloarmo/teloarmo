@@ -39,18 +39,16 @@ const pasos: { icono: NombreIcono; titulo: string; texto: string }[] = [
       </div>
       <p class="max-w-[38ch] text-gris">Cinco pasos simples. Tú te ocupas de tu negocio; nosotros, de todo lo técnico.</p>
     </div>
-    <ol class="ruta mt-10 sm:mt-14 grid gap-4 lg:grid-cols-5">
+    <ol class="ruta mt-8 grid gap-3 sm:mt-14 sm:gap-4 lg:grid-cols-5">
       {
         pasos.map((p, i) => (
-          <li class="paso revelar relative rounded-2xl p-5 sm:p-6" style={`--retraso:${i * 90}ms`}>
-            <div class="flex items-center justify-between">
-              <span class="flex size-11 items-center justify-center rounded-xl bg-azul text-white">
-                <Icono nombre={p.icono} class="size-5" />
-              </span>
-              <span class="font-display text-3xl font-bold text-linea sm:text-4xl">0{i + 1}</span>
-            </div>
-            <h3 class="mt-4 text-xl leading-snug font-bold sm:mt-6">{p.titulo}</h3>
-            <p class="mt-2 text-base text-gris">{p.texto}</p>
+          <li class="paso revelar relative rounded-2xl p-4 sm:p-6" style={`--retraso:${i * 90}ms`}>
+            <span class="icono flex size-10 items-center justify-center rounded-xl bg-azul text-white sm:size-11">
+              <Icono nombre={p.icono} class="size-5" />
+            </span>
+            <span class="numero font-display text-2xl font-bold text-linea sm:text-4xl">0{i + 1}</span>
+            <h3 class="titulo-paso text-lg leading-snug font-bold sm:mt-6 sm:text-xl">{p.titulo}</h3>
+            <p class="texto-paso mt-2 text-base text-gris">{p.texto}</p>
           </li>
         ))
       }
@@ -59,6 +57,44 @@ const pasos: { icono: NombreIcono; titulo: string; texto: string }[] = [
 </section>
 
 <style>
+  /* Celular: ícono, título y número en una fila; el texto debajo.
+     Desde 640px: ícono y número arriba, el título y el texto abajo. */
+  .paso {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'icono titulo numero'
+      'texto texto texto';
+    column-gap: 0.85rem;
+    align-items: center;
+  }
+  .icono {
+    grid-area: icono;
+  }
+  .numero {
+    grid-area: numero;
+  }
+  .titulo-paso {
+    grid-area: titulo;
+  }
+  .texto-paso {
+    grid-area: texto;
+  }
+  @media (min-width: 640px) {
+    .paso {
+      grid-template-columns: auto 1fr;
+      grid-template-areas:
+        'icono numero'
+        'titulo titulo'
+        'texto texto';
+      align-items: start;
+      align-content: start;
+    }
+    .numero {
+      justify-self: end;
+      align-self: center;
+    }
+  }
   .paso {
     border: 1px solid var(--color-linea);
     background: linear-gradient(180deg, #fff, var(--color-suave));

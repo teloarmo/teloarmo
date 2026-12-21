@@ -15,7 +15,8 @@ import { precio, waLink } from '../lib/formato';
       </p>
     </div>
 
-    <div class="mt-10 sm:mt-14 grid gap-5 lg:grid-cols-3 lg:items-stretch">
+    <!-- En celular, carrusel que parte mostrando el plan recomendado (data-inicio). -->
+    <div class="carrusel mt-8 sm:mt-14 gap-5 md:grid lg:grid-cols-3 lg:items-stretch" aria-label="Planes" data-inicio={paquetes.findIndex((p) => p.destacado)}>
       {
         paquetes.map((p, i) => (
           <article class:list={['plan revelar flex flex-col rounded-3xl p-6 sm:p-8', { destacado: p.destacado }]} style={`--retraso:${i * 100}ms`}>
@@ -31,7 +32,7 @@ import { precio, waLink } from '../lib/formato';
             <a class:list={['btn mt-7 w-full', p.destacado ? 'btn-blanco' : 'btn-azul']} href={waLink(site.whatsapp, `Hola, me interesa el paquete ${p.nombre} para mi negocio.`)}>
               Me interesa {p.nombre}
             </a>
-            <ul class="mt-8 space-y-3">
+            <ul class="mt-6 space-y-2.5 sm:mt-8 sm:space-y-3">
               {p.incluye.map((item) => (
                 <li class="flex gap-3">
                   <Icono nombre="check" class="check mt-1 size-5 shrink-0" />
@@ -48,7 +49,7 @@ import { precio, waLink } from '../lib/formato';
       }
     </div>
 
-    <div class="revelar mx-auto mt-12 max-w-[64ch] text-center">
+    <div class="revelar mx-auto mt-8 max-w-[64ch] text-center sm:mt-12">
       <p class="font-bold">{incluidoSiempre}</p>
       <p class="mt-3 text-base text-gris">{notaTerceros}</p>
     </div>

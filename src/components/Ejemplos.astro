@@ -20,7 +20,7 @@ import { ruta } from '../lib/formato';
       </p>
     </div>
 
-    <ul class="bento mt-10 sm:mt-14 grid gap-5 md:grid-cols-6">
+    <ul class="bento carrusel mt-8 sm:mt-14 gap-5 md:grid md:grid-cols-6" aria-label="Ejemplos por rubro">
       {
         demos.map((d, i) => (
           <li class:list={['revelar', i < 2 ? 'md:col-span-3' : 'md:col-span-2']} style={`--retraso:${i * 70}ms`}>
@@ -37,12 +37,12 @@ import { ruta } from '../lib/formato';
                     {d.dominio}
                   </span>
                 </div>
-                <div class:list={['pantalla overflow-hidden', i < 2 ? 'aspect-[16/10]' : 'aspect-[4/3.4]']}>
+                <div class:list={['pantalla overflow-hidden', i < 2 ? 'aspect-[4/3.4] md:aspect-[16/10]' : 'aspect-[4/3.4]']}>
                   <Image
                     src={d.captura}
                     alt={`Página de ejemplo de ${d.nombre}`}
                     widths={[480, 720, 1080]}
-                    sizes={i < 2 ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 33vw, 100vw'}
+                    sizes={i < 2 ? '(min-width: 768px) 50vw, 86vw' : '(min-width: 768px) 33vw, 86vw'}
                     loading="lazy"
                     class="captura block h-full w-full object-cover object-top"
                   />

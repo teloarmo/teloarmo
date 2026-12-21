@@ -176,7 +176,7 @@ const datos = {
           <p class="max-w-[34ch] text-[var(--b-tenue)]">Te confirmamos por WhatsApp en minutos. Sin llamadas, sin esperar respuesta.</p>
         </div>
 
-        <div class="mt-12 grid gap-8 lg:grid-cols-[1fr_22rem] lg:gap-10">
+        <div class="mt-12 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-10">
           <form id="reserva" data-config={JSON.stringify(config)} class="space-y-10" novalidate>
             <fieldset>
               <legend class="paso"><span>01</span> Servicio</legend>
@@ -517,6 +517,7 @@ const datos = {
     font-weight: 800;
   }
   .barberia .opcion {
+    position: relative; /* sujeta el input .sr-only, que si no se escapa de la fila de días */
     cursor: pointer;
     border: 1px solid rgb(255 255 255 / 0.12);
     border-radius: 2px;
@@ -539,6 +540,11 @@ const datos = {
     cursor: not-allowed;
     opacity: 0.3;
     text-decoration: line-through;
+  }
+  /* Un fieldset crece hasta el ancho de su contenido: sin esto, la fila de días
+     ensanchaba toda la página en celular en vez de deslizarse dentro de su caja. */
+  .barberia fieldset {
+    min-width: 0;
   }
   .barberia .dias .opcion {
     flex: 0 0 4.6rem;

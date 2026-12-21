@@ -51,4 +51,42 @@ import { preguntas } from '../data/faq';
     { rootMargin: '0px 0px -8% 0px' },
   );
   document.querySelectorAll('.revelar').forEach((el) => observador.observe(el));
+
+  // Carruseles de celular (.carrusel en global.css): puntos que muestran en qué tarjeta vas
+  // y permiten saltar a otra. data-inicio indica con qué tarjeta parte (ej: el plan recomendado).
+  const celular = matchMedia('(max-width: 767px)');
+  document.querySelectorAll<HTMLElement>('.carrusel').forEach((carrusel) => {
+    const items = [...carrusel.children] as HTMLElement[];
+    // Centra la tarjeta i (así se asoman las de ambos lados).
+    const irA = (i: number, suave = true) => {
+      const caja = carrusel.getBoundingClientRect();
+      const item = items[i].getBoundingClientRect();
+      const delta = item.left - caja.left - (carrusel.clientWidth - item.width) / 2;
+      carrusel.scrollTo({ left: carrusel.scrollLeft + delta, behavior: suave ? 'smooth' : 'instant' });
+    };
+
+    const puntos = document.createElement('div');
+    puntos.className = 'puntos';
+    const botones = items.map((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', `Ver tarjeta ${i + 1} de ${items.length}`);
+      b.addEventListener('click', () => irA(i));
+      puntos.append(b);
+      return b;
+    });
+    carrusel.after(puntos);
+
+    const marcar = () => {
+      const paso = items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : 1;
+      const final = carrusel.scrollLeft + carrusel.clientWidth >= carrusel.scrollWidth - 4;
+      const actual = final ? items.length - 1 : Math.round(carrusel.scrollLeft / paso);
+      botones.forEach((b, i) => b.setAttribute('aria-current', String(i === actual)));
+    };
+    carrusel.addEventListener('scroll', () => requestAnimationFrame(marcar), { passive: true });
+
+    const inicio = Number(carrusel.dataset.inicio ?? 0);
+    if (celular.matches && inicio > 0) irA(inicio, false);
+    marcar();
+  });
 </script>

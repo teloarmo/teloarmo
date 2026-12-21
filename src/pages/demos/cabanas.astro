@@ -76,7 +76,7 @@ const datos = {
   datos={datos}
 >
   <header class="cabecera">
-    <div class="cont flex items-center justify-between gap-6 py-4">
+    <div class="cont flex items-center justify-between gap-3 py-4 sm:gap-6">
       <a href="#" class="flex items-center gap-2.5">
         <Icono nombre="hoja" class="size-7" />
         <span class="serif text-[1.45rem] leading-none">Los Coihues</span>
@@ -113,7 +113,7 @@ const datos = {
     <!-- Reserva -->
     <section id="reservar" class="cont relative z-10 -mt-28 md:-mt-32">
       <form id="reserva" data-config={JSON.stringify(config)} class="reserva rounded-3xl p-5 sm:p-7" novalidate>
-        <div class="grid gap-3 md:grid-cols-[1fr_1fr_0.8fr_1.3fr]">
+        <div class="grid grid-cols-1 gap-3 md:grid-cols-[1fr_1fr_0.8fr_1.3fr]">
           <label class="campo">
             <span>Llegada</span>
             <input type="date" name="llegada" required />
